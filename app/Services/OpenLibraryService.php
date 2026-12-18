@@ -27,13 +27,32 @@ class OpenLibraryService
                         return $response->json();
                     }
                 } catch (\Exception $e) {
-                    // Use fallback if the API is unavailable.
+                    // Continue to backup data.
                 }
 
                 return [
-                    'docs' => [],
-                    'numFound' => 0,
-                    'error' => 'Books are temporarily unavailable.',
+                    'docs' => [
+                        [
+                            'key' => '/works/backup-001',
+                            'title' => 'Pride and Prejudice',
+                            'author_name' => ['Jane Austen'],
+                            'first_publish_year' => 1813,
+                        ],
+                        [
+                            'key' => '/works/backup-002',
+                            'title' => 'The Great Gatsby',
+                            'author_name' => ['F. Scott Fitzgerald'],
+                            'first_publish_year' => 1925,
+                        ],
+                        [
+                            'key' => '/works/backup-003',
+                            'title' => 'Frankenstein',
+                            'author_name' => ['Mary Shelley'],
+                            'first_publish_year' => 1818,
+                        ],
+                    ],
+                    'numFound' => 3,
+                    'error' => 'Showing backup books because the Open Library API is unavailable.',
                 ];
             }
         );
