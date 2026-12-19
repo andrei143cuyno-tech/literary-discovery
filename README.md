@@ -1,294 +1,232 @@
-\# Literary Discovery
+# Literary Discovery
 
-
-
-\## Project Overview
-
-
+## Project Overview
 
 Literary Discovery is a web-based platform that allows users to discover books, explore different literary genres, and manage their personal reading lists.
 
-
-
 The system uses the Open Library API to retrieve book information and provides an interactive interface for readers.
 
+## Objectives
 
+- Allow users to search and discover books.
+- Explore books based on different genres.
+- Allow registered users to manage their reading lists.
+- Provide a simple and responsive user interface.
+- Integrate an external API into a Laravel application.
+- Implement user authentication and secure CRUD operations.
 
-\## Objectives
+## Technologies Used
 
+- **Backend:** Laravel 13
+- **Frontend:** React.js
+- **SPA Framework:** Inertia.js
+- **Database:** PostgreSQL
+- **Styling:** Tailwind CSS
+- **External API:** Open Library API
+- **Development Tools:** Visual Studio Code, XAMPP, Node.js, Composer, Git, and GitHub
 
+## Main Features
 
-\- Allow users to search and discover books.
+### 1. Discover Books
 
-\- Explore books based on different genres.
+- Search books by title or author.
+- Display book covers, authors, and publication years.
+- Navigate through search results using pagination.
+- Add books to the personal reading list.
 
-\- Allow registered users to manage their reading lists.
+### 2. Explore Stories
 
-\- Provide a simple and responsive user interface.
+- Explore books by genre.
+- Browse Fantasy, Romance, Science Fiction, Mystery, and History.
+- Discover books based on selected literary categories.
 
-\- Integrate an external API into a Laravel application.
+### 3. Your Reading Journey
 
+- Save books to a personal reading list.
+- View saved books.
+- Update reading status and personal notes.
+- Delete saved books.
+- Maintain a separate reading list for each user.
 
+### 4. User Authentication
 
-\## Technologies Used
+- Register an account.
+- Log in and log out.
+- Verify email addresses.
+- Protect personal reading lists.
+- Restrict users from modifying another user's records.
+- Use authenticated sessions to protect private pages.
 
-
-
-\- \*\*Backend:\*\* Laravel 13
-
-\- \*\*Frontend:\*\* React.js
-
-\- \*\*SPA Framework:\*\* Inertia.js
-
-\- \*\*Database:\*\* PostgreSQL
-
-\- \*\*Styling:\*\* Tailwind CSS
-
-\- \*\*External API:\*\* Open Library API
-
-\- \*\*Development Tools:\*\* Visual Studio Code, XAMPP, Node.js, Composer
-
-
-
-\## Main Features
-
-
-
-\### 1. Discover Books
-
-\- Search books by title or author.
-
-\- Display book covers, authors, and publication years.
-
-\- Navigate through search results using pagination.
-
-\- Add books to the personal reading list.
-
-
-
-\### 2. Explore Stories
-
-\- Explore books by genre.
-
-\- Browse Fantasy, Romance, Science Fiction, Mystery, and History.
-
-
-
-\### 3. Your Reading Journey
-
-\- Save books to a personal reading list.
-
-\- View saved books.
-
-\- Update reading status and personal notes.
-
-\- Delete saved books.
-
-
-
-\### 4. User Authentication
-
-\- Register an account.
-
-\- Log in and log out.
-
-\- Protect personal reading lists.
-
-\- Restrict users from modifying another user's records.
-
-
-
-\## API Integration
-
-
+## API Integration
 
 This project uses the Open Library Search API:
 
-
-
 https://openlibrary.org/search.json
-
-
 
 The Laravel backend retrieves book information using Laravel's HTTP Client.
 
-
-
 The system implements:
 
-\- API response caching for one hour.
+- **API response caching:** API responses are cached for one hour (3600 seconds) to reduce repeated requests and improve response time.
+- **Request timeout:** Requests have a 10-second timeout to prevent the application from waiting too long.
+- **Fallback data:** Backup book information is displayed when the API is unavailable.
+- **Pagination:** Search results display up to 12 books per page.
+- **Error handling:** The application handles API request failures without completely preventing users from accessing book information.
 
-\- Request timeout handling.
-
-\- Fallback responses when the API is unavailable.
-
-\- Pagination with 12 books per page.
-
-
-
-\## Database
-
-
+## Database
 
 The project uses PostgreSQL.
 
+Main database tables:
 
+- `users`
+- `reading_entries`
 
-Main database table:
+The `users` table stores registered user information.
 
-\- `users`
+The `reading_entries` table stores each user's saved books, including:
 
-\- `reading\_entries`
+- Book key
+- Book title
+- Author
+- Cover URL
+- Personal notes
+- Reading status
+- User ID
 
+Each reading entry belongs to a specific user. This relationship ensures that users can manage only their own saved books.
 
+## Installation and Setup
 
-The `reading\_entries` table stores the user's saved books, including the title, author, cover URL, notes, and reading status.
+### Requirements
 
+- PHP
+- Composer
+- Node.js and npm
+- PostgreSQL
+- Git
 
+### Steps
 
-\## Installation and Setup
+1. Clone or download the repository.
 
+   ```bash
+   git clone https://github.com/andrei143cuyno-tech/literary-discovery.git
+   ```
 
+2. Open the project directory.
 
-1\. Clone or download the repository.
+   ```bash
+   cd literary-discovery
+   ```
 
-2\. Install PHP dependencies:
+3. Install PHP dependencies.
 
+   ```bash
+   composer install
+   ```
 
+4. Install frontend dependencies.
 
-&#x20;  `composer install`
+   ```bash
+   npm install
+   ```
 
+5. Create your environment file.
 
+   Copy `.env.example` to `.env` and configure your PostgreSQL database connection.
 
-3\. Install frontend dependencies:
+6. Generate the application key.
 
+   ```bash
+   php artisan key:generate
+   ```
 
+7. Run database migrations.
 
-&#x20;  `npm install`
+   ```bash
+   php artisan migrate
+   ```
 
+8. Start the Laravel development server.
 
+   ```bash
+   php artisan serve
+   ```
 
-4\. Create your `.env` file and configure your PostgreSQL database.
+9. Open another terminal and start the frontend development server.
 
-5\. Generate the application key:
+   ```bash
+   npm run dev
+   ```
 
+10. Open the application in your browser.
 
+    `http://127.0.0.1:8000`
 
-&#x20;  `php artisan key:generate`
+## Testing
 
+The following test cases were performed during development.
 
+| Test Case | Expected Result | Actual Result |
+|---|---|---|
+| User registration and login | Users can register and log in. | Passed |
+| Protected Reading Journey | Logged-out users are redirected to login. | Passed |
+| Book search | Relevant books are displayed. | Passed |
+| Pagination | Users can navigate between search result pages. | Passed |
+| Genre selection | Books related to the selected genre appear. | Passed |
+| Add book | A book is saved to the reading list. | Passed |
+| Update book | Reading status and notes are updated. | Passed |
+| Delete book | A saved book is removed. | Passed |
+| Duplicate prevention | The same book cannot be saved twice. | Passed |
+| API fallback | Backup books appear when the API is unavailable. | Passed |
+| Mobile responsiveness | Pages adjust to smaller screens. | Passed |
+| User data isolation | Users cannot see another user's reading list. | Passed |
+| Cross-user authorization | Users cannot update or delete another user's records. | Passed |
 
-6\. Run database migrations:
+## Performance Testing
 
+Page-load performance was measured using Chrome Developer Tools under the Network tab with the Disable cache option enabled.
 
+| Metric | Initial Measurement | Later Measurement |
+|---|---:|---:|
+| Finish | 4.24 seconds | 4.03 seconds |
+| DOMContentLoaded | 1.44 seconds | 1.60 seconds |
+| Load | 4.22 seconds | 4.01 seconds |
 
-&#x20;  `php artisan migrate`
+### Performance Results
 
+- Finish time improved by approximately 4.95%.
+- Load time improved by approximately 4.98%.
+- DOMContentLoaded increased by 0.16 seconds.
 
+These measurements represent individual test runs. Results may vary depending on network conditions, browser performance, and other factors.
 
-7\. Start the Laravel server:
-
-
-
-&#x20;  `php artisan serve`
-
-
-
-8\. Start the frontend development server:
-
-
-
-&#x20;  `npm run dev`
-
-
-
-9\. Open the application:
-
-
-
-&#x20;  `http://127.0.0.1:8000`
-
-
-
-\## Testing
-
-
-
-The following functionalities should be tested:
-
-
-
-| Test Case | Expected Result |
-
-|---|---|
-
-| User registration | Account is created |
-
-| User login | User can access the system |
-
-| Book search | Relevant books are displayed |
-
-| Pagination | Users can navigate between pages |
-
-| Genre selection | Books from selected genres appear |
-
-| Add book | Book is saved to the reading list |
-
-| Update book | Notes and reading status are updated |
-
-| Delete book | Book is removed from the list |
-
-| User authorization | Users cannot modify other users' records |
-
-| API fallback | Error message appears when API is unavailable |
-
-| Mobile responsiveness | Pages adjust to smaller screens |
-
-
-
-\## Project Contribution
-
-
+## Project Contribution
 
 This project was developed individually.
 
-
-
 Responsibilities include:
 
-\- Planning and designing the system.
+- Planning and designing the system.
+- Developing the Laravel backend.
+- Developing the React frontend.
+- Integrating the Open Library API.
+- Configuring the PostgreSQL database.
+- Implementing user authentication.
+- Implementing CRUD operations.
+- Designing the user interface.
+- Testing and debugging the application.
+- Managing the project repository using Git and GitHub.
 
-\- Developing the Laravel backend.
-
-\- Developing the React frontend.
-
-\- Integrating the Open Library API.
-
-\- Configuring the PostgreSQL database.
-
-\- Implementing authentication and CRUD operations.
-
-\- Testing and debugging the application.
-
-
-
-\## AI Usage Disclosure
-
-
+## AI Usage Disclosure
 
 AI tools were used as development assistance for understanding programming concepts, troubleshooting errors, reviewing code, and improving the implementation.
 
-
-
 The developer reviewed, tested, and integrated the project code.
 
-
-
-\## Developer
-
-
+## Developer
 
 Andrei Christian Aban
 
-
-
+Course and Section: BSIT 2 -CSIJ1
