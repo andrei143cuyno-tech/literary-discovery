@@ -61,7 +61,7 @@ The system uses the Open Library API to retrieve book information and provides a
 
 This project uses the Open Library Search API:
 
-https://openlibrary.org/search.json
+https://openlibrary.org/
 
 The Laravel backend retrieves book information using Laravel's HTTP Client.
 
