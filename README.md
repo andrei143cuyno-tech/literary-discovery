@@ -8,9 +8,9 @@ The system uses the Open Library API to retrieve book information and provides a
 
 ## Objectives
 
-- Allow users to search and discover books.
+- Allow users to search for and discover books.
 - Explore books based on different genres.
-- Allow registered users to manage their reading lists.
+- Allow registered users to manage their personal reading lists.
 - Provide a simple and responsive user interface.
 - Integrate an external API into a Laravel application.
 - Implement user authentication and secure CRUD operations.
@@ -67,7 +67,7 @@ The Laravel backend retrieves book information using Laravel's HTTP Client.
 
 The system implements:
 
-- **API response caching:** API responses are cached for one hour (3600 seconds) to reduce repeated requests and improve response time.
+- **API response caching:** API responses are cached for one hour (3600 seconds) to reduce repeated requests.
 - **Request timeout:** Requests have a 10-second timeout to prevent the application from waiting too long.
 - **Fallback data:** Backup book information is displayed when the API is unavailable.
 - **Pagination:** Search results display up to 12 books per page.
@@ -77,22 +77,20 @@ The system implements:
 
 The project uses PostgreSQL.
 
-Main database tables:
+### Main Database Tables
 
-- `users`
-- `reading_entries`
+- `users` – Stores registered user information.
+- `reading_entries` – Stores each user's saved books.
 
-The `users` table stores registered user information.
+The `reading_entries` table contains:
 
-The `reading_entries` table stores each user's saved books, including:
-
+- User ID
 - Book key
 - Book title
 - Author
 - Cover URL
 - Personal notes
 - Reading status
-- User ID
 
 Each reading entry belongs to a specific user. This relationship ensures that users can manage only their own saved books.
 
@@ -106,63 +104,65 @@ Each reading entry belongs to a specific user. This relationship ensures that us
 - PostgreSQL
 - Git
 
-### Steps
+### Installation Steps
 
-1. Clone or download the repository.
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/andrei143cuyno-tech/literary-discovery.git
    ```
 
-2. Open the project directory.
+2. Open the project directory:
 
    ```bash
    cd literary-discovery
    ```
 
-3. Install PHP dependencies.
+3. Install PHP dependencies:
 
    ```bash
    composer install
    ```
 
-4. Install frontend dependencies.
+4. Install frontend dependencies:
 
    ```bash
    npm install
    ```
 
-5. Create your environment file.
+5. Create your environment file by copying `.env.example` to `.env`.
 
-   Copy `.env.example` to `.env` and configure your PostgreSQL database connection.
+6. Configure your PostgreSQL database connection in the `.env` file.
 
-6. Generate the application key.
+7. Generate the application key:
 
    ```bash
    php artisan key:generate
    ```
 
-7. Run database migrations.
+8. Run database migrations:
 
    ```bash
    php artisan migrate
    ```
 
-8. Start the Laravel development server.
+9. Start the Laravel development server:
 
    ```bash
    php artisan serve
    ```
 
-9. Open another terminal and start the frontend development server.
+10. Open another terminal and start the frontend development server:
 
-   ```bash
-   npm run dev
-   ```
+    ```bash
+    npm run dev
+    ```
 
-10. Open the application in your browser.
+11. Open the application in your browser:
 
-    `http://127.0.0.1:8000`
+    ```text
+    http://127.0.0.1:8000
+    ```
 
 ## Testing
 
@@ -227,6 +227,10 @@ The developer reviewed, tested, and integrated the project code.
 
 ## Developer
 
-Andrei Christian Aban
+**Andrei Christian Aban**
 
-Course and Section: BSIT 2 -CSIJ1
+**Course and Section:** BSIT 2 – CSIJ1
+
+**Course:** IT 110 – Web Systems and Technologies
+
+**GitHub Repository:** https://github.com/andrei143cuyno-tech/literary-discovery
